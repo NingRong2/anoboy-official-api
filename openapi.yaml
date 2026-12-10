@@ -1,0 +1,98 @@
+openapi: 3.1.0
+info:
+  title: anoBoy Official Public Free API
+  version: 1.0.0
+  description: |
+    Official Public Free API for anoBoy - Nonton Anime Ongoing Sub Indo Update Cepat
+    Official Website: https://anoboy.im
+    Standalone public free API gateway isolated from the live website, protected by 3-layer fair-use rate limiting
+    (10 req / 10s burst, 30 req / min, 1,500 req / day per IP) and built-in TTL caching.
+  contact:
+    name: anoBoy Official
+    url: https://anoboy.im
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:8085
+    description: Local / Sandbox
+paths:
+  /:
+    get:
+      summary: API overview & official brand verification
+      responses:
+        '200': { description: API metadata }
+  /health:
+    get:
+      summary: Health check (exempt from rate limits)
+      responses:
+        '200': { description: Healthy }
+  /v1/home:
+    get:
+      summary: Homepage latest feed
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/latest:
+    get:
+      summary: Latest episode updates
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/ongoing:
+    get:
+      summary: Ongoing series list
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/series:
+    get:
+      summary: Full series catalog
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/series/{slug}:
+    get:
+      summary: Series detail & episodes
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/episode/{slug}:
+    get:
+      summary: Episode detail & servers
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/search:
+    get:
+      summary: Search titles (query param q, min 2 chars)
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 2 } }
+      responses:
+        '200': { description: OK }
+        '400': { description: Query too short }
+        '429': { description: Rate limit exceeded }
+  /v1/genres:
+    get:
+      summary: List all genres
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/genres/{slug}:
+    get:
+      summary: Series by genre slug
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }
+  /v1/schedule:
+    get:
+      summary: Weekly release schedule
+      responses:
+        '200': { description: OK }
+        '429': { description: Rate limit exceeded }

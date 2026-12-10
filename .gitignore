@@ -1,0 +1,18 @@
+﻿# Environment & secrets
+.env
+.env.*
+!.env.example
+credentials.txt
+
+# Build artifacts
+/bin/
+/dist/
+*.exe
+*.out
+*.test
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
